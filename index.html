@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Security Awareness</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #140b20;
+            color: #ffffff;
+            font-family: monospace;
+            text-align: center;
+            margin: 0;
+            padding: 50px 20px 80px;
+        }
+
+        h1 {
+            color: #ff4141;
+            font-size: 30px;
+        }
+
+        h2 {
+            color: #c69cff;
+            font-size: 25px;
+        }
+
+        p {
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .alarm {
+            font-size: 75px;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 5px red);
+            }
+
+            50% {
+                transform: scale(1.08);
+                filter: drop-shadow(0 0 20px red);
+            }
+        }
+
+        .progress-container {
+            width: 90%;
+            max-width: 400px;
+            height: 12px;
+            background-color: #352347;
+            border-radius: 20px;
+            margin: 25px auto;
+            overflow: hidden;
+        }
+
+        #progress-bar {
+            width: 0%;
+            height: 100%;
+            background-color: #a855f7;
+            transition: width 0.1s linear;
+        }
+
+        #percentage {
+            color: #c69cff;
+        }
+
+        #awareness {
+            display: none;
+            background-color: #29163d;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 500px;
+            margin: 20px auto;
+        }
+
+        .risks {
+            color: #ff6464;
+            text-align: left;
+            line-height: 2;
+        }
+
+        .safe-message {
+            background-color: #3a2352;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 12px;
+            left: 15px;
+            right: auto;
+            text-align: left;
+            font-size: 10px;
+            color: #b39ddb;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .alarm {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="alert-screen">
+
+        <div class="alarm">🚨</div>
+
+        <h1>⚠︎ SECURITY ALERT ⚠︎</h1>
+
+        <p>Simulated Security Breach.</p>
+
+        <p>Cybersecurity Awareness Simulation.</p>
+
+        <p>Simulating a phishing attack...</p>
+
+        <div class="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+
+        <p id="percentage">0%</p>
+
+    </div>
+
+    <div id="awareness">
+
+        <h2>Think Before You Scan.</h2>
+
+        <p>
+            Why did you scan a QR code without verifying its destination?
+        </p>
+
+        <p>
+            What if this QR code was actually malicious?
+        </p>
+
+        <h3>Potential Risks:</h3>
+
+        <div class="risks">
+            ⚠︎ Password Theft.<br>
+            ⚠︎ Identity Theft.<br>
+            ⚠︎ Malware Infection.<br>
+            ⚠︎ Financial Fraud.
+        </div>
+
+        <p>
+            Always verify the destination URL before opening an unknown QR code.
+        </p>
+
+        <div class="safe-message">
+
+            <strong>This was only a simulation.</strong>
+
+            <p>
+                No personal data was collected by this demo.
+                This page did not access your device or files.
+            </p>
+
+        </div>
+
+        <h2>Stay Alert. Stay Secure.</h2>
+
+    </div>
+
+    <footer>
+        ⚠︎ Done by Fouz Hamad Alkubaisi
+    </footer>
+
+    <script>
+
+        async function playAlarm() {
+
+            let audioContext;
+
+            try {
+
+                const AudioContext =
+                    window.AudioContext ||
+                    window.webkitAudioContext;
+
+                audioContext = new AudioContext();
+
+                if (audioContext.state === "suspended") {
+                    audioContext.resume().catch(() => {});
+                }
+
+                const oscillator =
+                    audioContext.createOscillator();
+
+                const gain =
+                    audioContext.createGain();
+
+                oscillator.type = "sine";
+
+                oscillator.connect(gain);
+                gain.connect(audioContext.destination);
+
+                const start = audioContext.currentTime;
+
+                gain.gain.setValueAtTime(0.08, start);
+
+                for (let i = 0; i < 6; i++) {
+
+                    oscillator.frequency.setValueAtTime(
+                        650,
+                        start + i * 0.5
+                    );
+
+                    oscillator.frequency.linearRampToValueAtTime(
+                        950,
+                        start + i * 0.5 + 0.25
+                    );
+
+                    oscillator.frequency.linearRampToValueAtTime(
+                        650,
+                        start + i * 0.5 + 0.5
+                    );
+                }
+
+                oscillator.start(start);
+                oscillator.stop(start + 3);
+
+                setTimeout(() => {
+                    audioContext.close().catch(() => {});
+                }, 3000);
+
+            } catch (error) {
+                console.log("Audio unavailable.");
+            }
+        }
+
+        playAlarm();
+
+        const startTime = performance.now();
+
+        const loading = setInterval(function () {
+
+            const progress = Math.min(
+                100,
+                Math.floor(
+                    (performance.now() - startTime) / 30
+                )
+            );
+
+            document.getElementById(
+                "progress-bar"
+            ).style.width = progress + "%";
+
+            document.getElementById(
+                "percentage"
+            ).textContent = progress + "%";
+
+            if (progress >= 100) {
+
+                clearInterval(loading);
+
+                document.getElementById(
+                    "alert-screen"
+                ).style.display = "none";
+
+                document.getElementById(
+                    "awareness"
+                ).style.display = "block";
+            }
+
+        }, 30);
+
+    </script>
+
+</body>
+
+</html>
