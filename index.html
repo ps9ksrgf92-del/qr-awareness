@@ -1,178 +1,317 @@
 
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QR Code Security Awareness</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<title>Cybersecurity Awareness</title>
 
-        body {
-            background-color: #140b20;
-            color: #ffffff;
-            font-family: monospace;
-            text-align: center;
-            margin: 0;
-            padding: 50px 20px 80px;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        h1 {
-            color: #ff4141;
-            font-size: 30px;
-        }
+body {
+    margin: 0;
+    background: #09090f;
+    color: white;
+    font-family: Arial, sans-serif;
+}
 
-        h2 {
-            color: #c69cff;
-            font-size: 25px;
-        }
+.stage {
+    display: none;
+    min-height: 100dvh;
+    padding: 35px 20px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
 
-        p {
-            font-size: 15px;
-            line-height: 1.8;
-        }
+.active {
+    display: flex;
+}
 
-        .alarm {
-            font-size: 75px;
-            animation: pulse 1s infinite;
-        }
+.notice {
+    position: fixed;
+    top: 12px;
+    left: 15px;
+    color: #c4b5fd;
+    font-size: 11px;
+    z-index: 10;
+}
 
-        @keyframes pulse {
-            0%, 100% {
-                transform: scale(1);
-                filter: drop-shadow(0 0 5px red);
-            }
+.skip {
+    position: fixed;
+    top: 10px;
+    right: 12px;
+    background: #24123d;
+    color: white;
+    border: 1px solid #a855f7;
+    border-radius: 6px;
+    padding: 8px;
+    z-index: 10;
+}
 
-            50% {
-                transform: scale(1.08);
-                filter: drop-shadow(0 0 20px red);
-            }
-        }
+.warning {
+    color: #ff263e;
+    font-size: 35px;
+    text-shadow: 0 0 18px #ff263e;
+}
 
-        .progress-container {
-            width: 90%;
-            max-width: 400px;
-            height: 12px;
-            background-color: #352347;
-            border-radius: 20px;
-            margin: 25px auto;
-            overflow: hidden;
-        }
+.alert-box {
+    width: 100%;
+    max-width: 420px;
+    border: 1px solid #ff263e;
+    background: #18090f;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 10px;
+    color: #ff263e;
+    font-family: monospace;
+}
 
-        #progress-bar {
-            width: 0%;
-            height: 100%;
-            background-color: #a855f7;
-            transition: width 0.1s linear;
-        }
+.glitch {
+    animation: glitch 0.8s 3;
+}
 
-        #percentage {
-            color: #c69cff;
-        }
+@keyframes glitch {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-4px);
+    }
+    75% {
+        transform: translateX(4px);
+    }
+}
 
-        #awareness {
-            display: none;
-            background-color: #29163d;
-            padding: 25px;
-            border-radius: 15px;
-            max-width: 500px;
-            margin: 20px auto;
-        }
+#countdown {
+    font-family: monospace;
+    font-size: 100px;
+    color: #ff263e;
+    text-shadow: 0 0 30px #ff263e;
+}
 
-        .risks {
-            color: #ff6464;
-            text-align: left;
-            line-height: 2;
-        }
+.monkey {
+    width: 85%;
+    max-width: 320px;
+    border-radius: 15px;
+    border: 2px solid #a855f7;
+    box-shadow: 0 0 35px #7135a8;
+}
 
-        .safe-message {
-            background-color: #3a2352;
-            padding: 15px;
-            border-radius: 10px;
-            margin-top: 20px;
-        }
+.purple {
+    color: #c084fc;
+}
 
-        footer {
-            position: fixed;
-            bottom: 12px;
-            left: 15px;
-            right: auto;
-            text-align: left;
-            font-size: 10px;
-            color: #b39ddb;
-        }
+#stage3, #stage4 {
+    background: radial-gradient(
+        ellipse at center,
+        #24123d,
+        #09090f 75%
+    );
+}
 
-        @media (prefers-reduced-motion: reduce) {
-            .alarm {
-                animation: none;
-            }
-        }
-    </style>
+.card {
+    max-width: 500px;
+    width: 100%;
+    background: #150e21;
+    border: 1px solid #7135a8;
+    border-radius: 15px;
+    padding: 22px;
+    margin: 15px 0;
+    line-height: 1.8;
+}
+
+.tips {
+    text-align: left;
+    font-size: 15px;
+    line-height: 2;
+}
+
+button {
+    cursor: pointer;
+}
+
+.sound-button {
+    background: #24123d;
+    color: white;
+    border: 1px solid #a855f7;
+    padding: 12px 20px;
+    border-radius: 8px;
+}
+
+footer {
+    width: 100%;
+    text-align: left;
+    color: #c084fc;
+    font-size: 12px;
+    margin-top: 35px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .glitch {
+        animation: none;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <div id="alert-screen">
+<div class="notice">
+    CYBERSECURITY SIMULATION
+</div>
 
-        <div class="alarm">🚨</div>
+<button class="skip" onclick="finish()">
+    Skip
+</button>
 
-        <h1>⚠︎ SECURITY ALERT ⚠︎</h1>
+<!-- STAGE 1: SECURITY ALERT -->
 
-        <p>Simulated Security Breach.</p>
+<section id="stage1" class="stage active">
 
-        <p>Cybersecurity Awareness Simulation.</p>
+    <h1 class="warning glitch">
+        ⚠︎ SECURITY ALERT ⚠︎
+    </h1>
 
-        <p>Simulating a phishing attack...</p>
+    <div class="alert-box glitch">
+        [!] SIMULATED THREAT DETECTED
+    </div>
 
-        <div class="progress-container">
-            <div id="progress-bar"></div>
-        </div>
+    <div class="alert-box">
+        [!] UNKNOWN QR CODE
+    </div>
 
-        <p id="percentage">0%</p>
+    <div class="alert-box">
+        [!] POTENTIAL SECURITY RISK
+    </div>
+
+    <p id="status" class="warning"
+       style="font-size:18px;">
+        ANALYZING CONNECTION...
+    </p>
+
+    <button class="sound-button"
+            onclick="playAlarm()">
+        Enable Alarm Sound
+    </button>
+
+</section>
+
+<!-- STAGE 2: COUNTDOWN -->
+
+<section id="stage2" class="stage">
+
+    <h1 class="warning">
+        ⚠︎ WARNING ⚠︎
+    </h1>
+
+    <p>SECURITY SIMULATION IN PROGRESS</p>
+
+    <div id="countdown">05</div>
+
+    <p class="purple">
+        ONE SCAN. ONE CLICK.
+    </p>
+
+</section>
+
+<!-- STAGE 3: MONKEY IMAGE -->
+
+<section id="stage3" class="stage">
+
+    <img src="monkey.jpeg"
+         class="monkey"
+         alt="Smiling monkey">
+
+    <h1 class="purple">
+        Sorry, we meant victims.
+    </h1>
+
+</section>
+
+<!-- STAGE 4: AWARENESS -->
+
+<section id="stage4" class="stage">
+
+    <h1 class="purple">
+        Scared?
+    </h1>
+
+    <h2>
+        Imagine if this was real.
+    </h2>
+
+    <div class="card">
+
+        <h2 class="purple">
+            QR CODE PHISHING
+        </h2>
+
+        <p>
+            Also known as Quishing, QR Code
+            Phishing is a cyberattack that uses
+            malicious QR codes to trick people
+            into visiting harmful websites.
+        </p>
+
+        <p>
+            A single scan could expose your
+            personal information, passwords,
+            or financial data if you trust
+            a malicious website.
+        </p>
 
     </div>
 
-    <div id="awareness">
+    <div class="card">
 
-        <h2>Think Before You Scan.</h2>
+        <h2 class="purple">
+            HOW TO PROTECT YOURSELF
+        </h2>
 
-        <p>
-            Why did you scan a QR code without verifying its destination?
-        </p>
+        <div class="tips">
 
-        <p>
-            What if this QR code was actually malicious?
-        </p>
+            ✓ Verify the source of the QR code.
+            <br>
 
-        <h3>Potential Risks:</h3>
+            ✓ Check the URL before opening it.
+            <br>
 
-        <div class="risks">
-            ⚠︎ Password Theft.<br>
-            ⚠︎ Identity Theft.<br>
-            ⚠︎ Malware Infection.<br>
-            ⚠︎ Financial Fraud.
-        </div>
+            ✓ Never enter sensitive information
+            on suspicious websites.
+            <br>
 
-        <p>
-            Always verify the destination URL before opening an unknown QR code.
-        </p>
+            ✓ Avoid downloading unknown files.
+            <br>
 
-        <div class="safe-message">
-
-            <strong>This was only a simulation.</strong>
-
-            <p>
-                No personal data was collected by this demo.
-                This page did not access your device or files.
-            </p>
+            ✓ Think before you scan.
 
         </div>
 
-        <h2>Stay Alert. Stay Secure.</h2>
+    </div>
+
+    <h2 class="purple">
+        THINK BEFORE YOU SCAN.
+    </h2>
+
+    <p>
+        One scan. One click. One mistake.
+    </p>
+
+    <div class="card">
+
+        This was only a cybersecurity
+        awareness simulation.
+
+        <br><br>
+
+        Your device was not compromised.
+        No personal information was collected.
 
     </div>
 
@@ -180,107 +319,133 @@
         ⚠︎ Done by Fouz Hamad Alkubaisi
     </footer>
 
-    <script>
+</section>
 
-        async function playAlarm() {
+<script>
 
-            let audioContext;
+let timers = [];
+let countdownInterval;
+let audioContext;
+let alarmOscillator;
+let alarmGain;
 
-            try {
+function showStage(number) {
 
-                const AudioContext =
-                    window.AudioContext ||
-                    window.webkitAudioContext;
+    document.querySelectorAll(".stage")
+        .forEach(stage => {
+            stage.classList.remove("active");
+        });
 
-                audioContext = new AudioContext();
+    document.getElementById("stage" + number)
+        .classList.add("active");
 
-                if (audioContext.state === "suspended") {
-                    audioContext.resume().catch(() => {});
-                }
+    window.scrollTo(0, 0);
+}
 
-                const oscillator =
-                    audioContext.createOscillator();
+function later(callback, delay) {
+    timers.push(setTimeout(callback, delay));
+}
 
-                const gain =
-                    audioContext.createGain();
+function playAlarm() {
 
-                oscillator.type = "sine";
+    if (alarmOscillator) return;
 
-                oscillator.connect(gain);
-                gain.connect(audioContext.destination);
+    const AudioClass =
+        window.AudioContext ||
+        window.webkitAudioContext;
 
-                const start = audioContext.currentTime;
+    if (!AudioClass) return;
 
-                gain.gain.setValueAtTime(0.08, start);
+    audioContext = new AudioClass();
 
-                for (let i = 0; i < 6; i++) {
+    alarmOscillator =
+        audioContext.createOscillator();
 
-                    oscillator.frequency.setValueAtTime(
-                        650,
-                        start + i * 0.5
-                    );
+    alarmGain =
+        audioContext.createGain();
 
-                    oscillator.frequency.linearRampToValueAtTime(
-                        950,
-                        start + i * 0.5 + 0.25
-                    );
+    alarmOscillator.type = "sine";
 
-                    oscillator.frequency.linearRampToValueAtTime(
-                        650,
-                        start + i * 0.5 + 0.5
-                    );
-                }
+    alarmOscillator.frequency.value = 650;
 
-                oscillator.start(start);
-                oscillator.stop(start + 3);
+    alarmGain.gain.value = 0.06;
 
-                setTimeout(() => {
-                    audioContext.close().catch(() => {});
-                }, 3000);
+    alarmOscillator.connect(alarmGain);
+    alarmGain.connect(audioContext.destination);
 
-            } catch (error) {
-                console.log("Audio unavailable.");
-            }
+    alarmOscillator.start();
+
+    later(stopAlarm, 2500);
+}
+
+function stopAlarm() {
+
+    if (alarmOscillator) {
+        alarmOscillator.stop();
+        alarmOscillator = null;
+    }
+
+    if (audioContext) {
+        audioContext.close();
+        audioContext = null;
+    }
+}
+
+function startCountdown() {
+
+    showStage(2);
+
+    let seconds = 5;
+
+    document.getElementById("countdown")
+        .textContent = "05";
+
+    countdownInterval = setInterval(() => {
+
+        seconds--;
+
+        document.getElementById("countdown")
+            .textContent =
+            String(seconds).padStart(2, "0");
+
+        if (seconds <= 0) {
+
+            clearInterval(countdownInterval);
+
+            showStage(3);
+
+            later(finish, 3000);
         }
 
-        playAlarm();
+    }, 1000);
+}
 
-        const startTime = performance.now();
+function finish() {
 
-        const loading = setInterval(function () {
+    timers.forEach(clearTimeout);
+    timers = [];
 
-            const progress = Math.min(
-                100,
-                Math.floor(
-                    (performance.now() - startTime) / 30
-                )
-            );
+    clearInterval(countdownInterval);
 
-            document.getElementById(
-                "progress-bar"
-            ).style.width = progress + "%";
+    stopAlarm();
 
-            document.getElementById(
-                "percentage"
-            ).textContent = progress + "%";
+    showStage(4);
 
-            if (progress >= 100) {
+    document.querySelector(".skip")
+        .style.display = "none";
+}
 
-                clearInterval(loading);
+later(() => {
 
-                document.getElementById(
-                    "alert-screen"
-                ).style.display = "none";
+    document.getElementById("status")
+        .textContent =
+        "SIMULATED SCREEN FREEZE...";
 
-                document.getElementById(
-                    "awareness"
-                ).style.display = "block";
-            }
+}, 1500);
 
-        }, 30);
+later(startCountdown, 4000);
 
-    </script>
+</script>
 
 </body>
-
 </html>
